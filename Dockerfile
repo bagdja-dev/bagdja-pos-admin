@@ -59,7 +59,7 @@ COPY --from=builder /app/.next/static ./.next/static
 ENV PORT=5007
 EXPOSE 5007
 
-# Secret server-side (OAUTH_CLIENT_SECRET) diinjeksi sebagai env var runtime
+# Secret server-side (mis. KV/Redis) diinjeksi sebagai env var runtime
 # biasa di Coolify, BUKAN build arg — jangan sampai kebawa ke image/log build.
 
 # Healthcheck Coolify: GET /api/health
