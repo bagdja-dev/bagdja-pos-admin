@@ -5,7 +5,6 @@ import { consumeOAuthState } from '../../lib/oauth-state-store';
 
 const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL ?? 'http://localhost:4001';
 const CLIENT_ID = process.env.NEXT_PUBLIC_CLIENT_ID ?? 'bagdja-pos-admin';
-const CLIENT_SECRET = process.env.OAUTH_CLIENT_SECRET ?? '';
 const REDIRECT_URI = process.env.NEXT_PUBLIC_REDIRECT_URI ?? 'http://localhost:5007/auth/callback';
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5008';
 const AUTO_SUBSCRIBE_ENABLED = process.env.AUTO_SUBSCRIBE_FREE_ENABLED !== 'false';
@@ -90,7 +89,6 @@ export async function GET(request: NextRequest) {
         code,
         redirect_uri: REDIRECT_URI,
         client_id: CLIENT_ID,
-        client_secret: CLIENT_SECRET,
         code_verifier: codeVerifier,
       }),
     });
